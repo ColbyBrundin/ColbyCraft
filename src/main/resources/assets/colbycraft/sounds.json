@@ -1,0 +1,14 @@
+{
+  "enderman_dodge_teleport": {
+    "subtitle": "subtitles.colbycraft.enderman_dodge_teleport",
+    "sounds": ["colbycraft:enderman_dodge_teleport"]
+  },
+  "enderman_aggro": {
+    "subtitle": "subtitles.colbycraft.enderman_aggro",
+    "sounds": ["colbycraft:enderman_aggro"]
+  },
+  "end_dragon_alive": {
+    "subtitle": "subtitles.colbycraft.end_dragon_alive",
+    "sounds": [{"name": "colbycraft:end_dragon_alive", "stream": true}]
+  }
+}

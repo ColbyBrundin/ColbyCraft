@@ -1,9 +1,13 @@
 package com.colbycraft;
 
 import com.colbycraft.items.ItemDefaults;
+import com.colbycraft.items.ModItems;
+import com.colbycraft.items.WardenHelmet;
 import com.colbycraft.loot.OreFortuneFunction;
+import com.colbycraft.net.WardenGlowPayload;
 import com.colbycraft.recipe.AnySlotShapedRecipe;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -20,9 +24,17 @@ public class ColbyCraft implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		// Registries
 		Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, id("any_slot_shaped"), AnySlotShapedRecipe.SERIALIZER);
 		Registry.register(BuiltInRegistries.LOOT_FUNCTION_TYPE, id("ore_fortune"), OreFortuneFunction.MAP_CODEC);
+		ModSounds.register();
+		ModItems.register();
 		ItemDefaults.register();
+		PayloadTypeRegistry.clientboundPlay().register(WardenGlowPayload.TYPE, WardenGlowPayload.CODEC);
+
+		// Items
+		WardenHelmet.register();
+
 		LOGGER.info("ColbyCraft initialised");
 	}
 }

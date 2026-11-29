@@ -1,14 +1,16 @@
 {
   "parent": "colbycraft:prison_break",
   "criteria": {
-    "earned": {
-      "trigger": "minecraft:impossible"
+    "crafted": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "colbycraft:warden_helmet"
+      }
     }
   },
   "display": {
     "icon": {
-      "id": "minecraft:netherite_helmet",
-      "components": { "minecraft:item_model": "colbycraft:warden_helmet" }
+      "id": "colbycraft:warden_helmet"
     },
     "title": "Wallhacks",
     "description": "Craft the Warden Helmet.",

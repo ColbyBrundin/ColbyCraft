@@ -9,7 +9,8 @@
 			"com.colbycraft.test.SmokeTests",
 			"com.colbycraft.test.ItemDataTests",
 			"com.colbycraft.test.RecipeTests",
-			"com.colbycraft.test.LootTests"
+			"com.colbycraft.test.LootTests",
+			"com.colbycraft.test.CustomItemTests"
 		],
 		"fabric-client-gametest": [
 			"com.colbycraft.test.client.ClientScreenshotTests"

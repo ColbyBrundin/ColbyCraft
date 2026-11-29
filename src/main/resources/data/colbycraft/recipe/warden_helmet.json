@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "H": "colbycraft:warden_heart",
+    "E": "minecraft:echo_shard"
+  },
+  "pattern": [
+    "AHA",
+    "E E"
+  ],
+  "result": {
+    "id": "colbycraft:warden_helmet"
+  }
+}

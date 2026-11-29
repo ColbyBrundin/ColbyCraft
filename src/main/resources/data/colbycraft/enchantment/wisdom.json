@@ -1,7 +1,7 @@
 {
   "anvil_cost": 4,
   "description": {
-    "text": "Wisdom"
+    "translate": "enchantment.colbycraft.wisdom"
   },
   "effects": {},
   "exclusive_set": "minecraft:looting",

@@ -3,6 +3,7 @@
 	"package": "com.colbycraft.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
+		"MinecraftGlowMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

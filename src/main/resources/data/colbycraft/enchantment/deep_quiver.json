@@ -1,7 +1,7 @@
 {
   "anvil_cost": 4,
   "description": {
-    "text": "Deep Quiver"
+    "translate": "enchantment.colbycraft.deep_quiver"
   },
   "effects": {
     "minecraft:ammo_use": [
