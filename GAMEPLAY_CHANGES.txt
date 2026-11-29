@@ -1,0 +1,509 @@
+COLBYCRAFT - FULL LIST OF GAMEPLAY CHANGES FROM VANILLA MINECRAFT
+==================================================================
+
+Every gameplay change made by the ColbyCraft Fabric mod (Minecraft 26.3, Fabric Loader 0.20.1, Fabric API 0.167.0+26.3),
+taken from the source (src/main/java/com/colbycraft/**, src/client/java/**, src/main/resources/data/**). It is the Fabric
+port of the VanillaKFC Paper plugin. Unlike the plugin, it must be installed on the server AND on every player's client,
+because it adds real items, sounds and client-side labels.
+
+Where vanilla has a well-established value, it is listed for comparison.
+
+
+QUICK-REFERENCE: EVERY NUMERIC CHANGE
+==================================================================
+
+System                                              | Vanilla                 | ColbyCraft
+-----------------------------------------------------------------------------------------------------------
+Bed/Respawn Anchor wrong-dimension explosion         | power 5.0, with fire    | power 1.0 (a ghast fireball), no fire
+Baby animal growth time (bred, not wild)             | ~20 min                 | ~60 min (3x); bred villagers too
+Cat max health                                       | 10 (5 hearts)           | 20 (10 hearts)
+Cat deaths before dying for good                     | 1                       | 9 (a lethal blow spends a life, 8 times)
+Creeper max health                                   | 20                      | 60; 1 while its fuse is lit
+Creeper follow range / step height / jump strength   | 16 / 0.6 / 0.42         | 32 / 1.2 / 0.63 (x1.5)
+Creeper explosion radius                             | 3 (6 charged)           | 4 (8 charged)
+Creeper natural spawns                               | every attempt, solo     | 35% of attempts; a 2nd within 24 blocks
+                                                                                  half the time; never a 3rd
+Crop growth (#minecraft:crops)                       | any light, any time     | sky light 15 required; half rate at night
+                                                                                  and in thunderstorms; max 2 stages ahead
+                                                                                  of same-kind neighbours within 4 blocks
+Death: XP                                            | level reset, orbs drop  | -3 levels (floored at 0), no orbs
+Death: gear                                          | dropped                 | kept and returned on respawn
+Death-drop despawn time                              | 5 min                   | 10 min
+Mob death XP                                         | vanilla amount          | x1.5 (Wisdom multiplies further)
+Ender Dragon XP                                      | 12,000 first / 500      | 18,000 first / 750
+XP gain                                              | unlimited               | 1000 points per 10-minute clock window
+Mending repair rate                                  | 2 durability per XP     | 1 durability per XP
+Enderman block pickup                                | yes                     | never
+Iron tool durability                                 | 250                     | 400
+Iron Helmet/Chestplate/Leggings/Boots                | 165/240/225/195         | 240/330/310/275
+Diamond tool durability                              | 1561                    | 2000
+Diamond Helmet/Chestplate/Leggings/Boots             | 363/528/495/429         | 500/700/650/575
+Netherite tool durability (incl. spear)              | 2031                    | 4000
+Netherite Helmet/Chestplate/Leggings/Boots           | 407/592/555/481         | 850/1000/950/900
+Trident durability                                   | 250                     | 400
+Wolf armor durability                                | 64                      | 128 (crack stages and scute repair scale)
+Unbreaking: chance to still take damage (I/II/III)   | 50/33/25% tools,        | 75% / 60% / 50% on every item
+                                                       80/73/70% armor
+Thorns self-damage when it triggers                  | 2 durability            | none
+Villager diamond gear trade cost                     | vanilla                 | doubled, capped at 64 per ingredient
+Held torch light                                     | none                    | 14 (torch, copper torch), 10 (soul torch)
+Copper Axe / Stone Axe damage, speed                 | 9.0, 0.8                | 7.0, 0.9
+Iron Axe damage, speed                               | 9.0, 0.9                | 7.0, 1.0
+Iron Hoe attack speed                                | 3.0                     | 2.0
+Diamond Sword / Pickaxe / Shovel / Spear damage      | 7 / 5 / 5.5 / 4         | 8 / 6 / 6.5 / 5 (speed unchanged)
+Netherite Sword / Pickaxe / Shovel / Spear damage    | 8 / 6 / 6.5 / 5         | 9 / 7 / 7.5 / 6 (speed unchanged)
+Mace hit damage (before armor)                       | uncapped                | capped at 40
+Spear charge damage                                  | uncapped                | capped at 5x the hit without the charge
+Shield hit over 12 damage                            | blocked                 | blocked, then disabled for 5 s (like an axe)
+Harnessed Happy Ghast health / ridden speed          | 20 / ~3.3 blocks/s      | 100 / 6.0 blocks/s
+Tamed wolf max health / attack                       | 40 / 4                  | 100 / 6 (x1.5)
+Horse max health                                     | 15-30                   | 40-60
+Spider movement speed                                | 0.3                     | 0.45 (cave spiders unchanged)
+Skeleton movement while targeting                    | normal                  | x0.2
+Skeleton follow range / shot interval                | 16 / ~3 s (~2 s Hard)   | 32 / exactly 6 s (5 s Hard)
+Skeleton arrows                                      | arced, ~1.6 speed       | 4x speed, aimed straight at the eyes
+Skeleton damage (Easy/Normal/Hard)                   | ~4.5/7/10.5 by velocity | flat 3 / 4 / 5 (arrows and melee)
+Drowned thrown trident damage                        | 8                       | 4
+Iron Golem drops                                     | iron, poppies           | nothing
+Zombie natural pack density                          | vanilla                 | ~2x (one bonus zombie per natural zombie)
+Hostile natural-spawn cooldown                       | none                    | 5 min, 6 blocks (X/Z), any hostile type
+Lightning strike rate in storms                      | 1/100,000 per chunk     | about double (a second independent roll)
+Anvil material repair                                | 25% per ingot/unit      | 75% per block (iron/gold/diamond) or
+                                                                                  netherite ingot; ingots no longer work
+Anvil trident repair                                 | none                    | Heart of the Sea, 75% each
+Anvil Elytra repair                                  | 25% per membrane        | 1 membrane = full repair
+Anvil penalties                                      | one, n -> 2n+1          | repair penalty n -> ceil(1.5n+1) for
+                                                                                  material repairs; vanilla's for combining
+Anvil rename                                         | penalty + 1 level       | free
+Enchanting Table recipe                              | 2 Diamonds              | 2 Diamond Blocks
+Netherite Block recipe                               | 9 ingots                | 4 ingots (2x2)
+Netherite smithing upgrade                           | + Netherite Ingot       | + Netherite Block
+Rail / Powered Rail per craft                        | 16 / 6                  | 32 / 16
+Wooden / iron / copper trapdoor per craft            | 2 / 1 / 1               | 4 / 2 / 2
+Chain per craft                                      | 1                       | 2
+Armor trim template duplication                      | 7 Diamonds              | 7 Leather
+Shulker Box recipe                                   | 2 shells + chest        | 8 shells around a chest
+Food saturation (meats, carrot, potatoes, beetroot,  | e.g. cooked beef 12.8   | doubled (hunger restored unchanged)
+melon slice, bread)
+Sleeping several nights in a row                     | no penalty              | from the 2nd night, +25% per night chance
+                                                                                  of a 20-min thunderstorm; no sleeping
+                                                                                  during any thunderstorm
+Nether <-> Overworld portal ratio                    | 8:1                     | 1:1
+Nether roof (Y >= 128)                               | safe                    | void damage, 4 per 10 ticks
+Water in the End                                     | normal                  | evaporates, as in the Nether
+Fishing treasure: enchanted book                     | 1 in 6                  | 1 in 12
+Fortune on ores (multiplier I / II / III)            | ~uniform                | custom table (section 9)
+Lapis Ore base drop                                  | 4-9                     | 1
+Fortune on crops                                     | raises drops            | no effect
+End City diamond gear weight / enchant pool          | 3 / on_random_loot      | 1 / in_enchanting_table
+Pet ambient sounds                                   | e.g. every ~8 s (dog)   | a quarter as often
+Creeper gunpowder (no Looting)                       | 0-2                     | 0-5
+Blaze rod (player kill, no Looting)                  | 0-1                     | 0-2
+Blaze rod as fuel                                    | 12 items                | 16 items
+Shulker boxes in ender chests                        | allowed                 | can't be put in
+Shulker duplication                                  | possible                | never
+Beacon reach                                         | 20-50 by tier, limited  | 10 + block sum, full world height;
+                                                       height                    whole dimension at full netherite
+
+
+1. NEW ITEMS AND ENCHANTMENTS
+==================================================================
+In the plugin these were vanilla items and enchantments with their names and stats replaced. They are now real items
+and enchantments with their own IDs, so nothing can mistake one for its old base.
+
+Warden Heart (colbycraft:warden_heart)
+------------------------------------------------------------------
+- Dropped by every Warden when it dies, however it dies (loot table entities/warden).
+- Explosions can't destroy it on the ground, the same as a Nether Star. Fire and lava can.
+- Crafts the Warden Helmet. It is not a Nether Star and can't be used as one.
+
+Warden Helmet (colbycraft:warden_helmet)
+------------------------------------------------------------------
+- Recipe (crafting table, Equipment):
+      Amethyst Shard   Warden Heart   Amethyst Shard
+      Echo Shard       (empty)        Echo Shard
+- Stats: +2 armor, +1 toughness, no knockback resistance, 600 durability, netherite enchantability (15),
+  fire-resistant as an item. Takes every helmet enchantment. Kept on death.
+- Repairs at an anvil with Echo Shards, 75% each (450), at most 2, priced like the other material repairs (section 3).
+- Glow pulse: every 6 seconds, every hostile mob within 20 blocks glows for 12 seconds, for the wearer only. The
+  client draws the outline. Mobs that stay in range glow without a break, and the glow outlasts taking the helmet off.
+- Resistance I for 12 seconds from each pulse while the wearer is in the Overworld below Y=0.
+- Footsteps: every step of a hostile mob within 20 blocks plays to the wearer a second time, barely fading (0.3 near
+  to 0.2 at 20 blocks; creepers 0.6 to 0.45), from the mob's direction. Mobs with their own step sound use it; the
+  rest use the block they walk on.
+- Its own textures: the icon and the worn armor (equipment asset colbycraft:warden).
+
+Both items are in the ColbyCraft creative tab and can be given with vanilla's /give (e.g. /give @s colbycraft:warden_helmet).
+
+Bane of the Living (colbycraft:bane_of_the_living)
+------------------------------------------------------------------
+- +1.5 damage per level (1.5 to 7.5 for I-V) against every mob that Smite doesn't boost (anything outside
+  #minecraft:sensitive_to_smite). Players are excluded, so it does nothing in PvP. No Slowness.
+- Max level V, Bane of Arthropods' old weight, costs and weapons, and exclusive with Sharpness, Smite and the other
+  damage enchantments. Available everywhere a normal enchantment is.
+
+Sharper Fangs (colbycraft:sharper_fangs)
+------------------------------------------------------------------
+- Wolf armor only, one level. The wolf wearing it gets +4 attack damage for as long as the armor is on. That stacks on
+  the tamed-wolf x1.5, so an armored tamed wolf hits for 6 + 4 = 10.
+- Weight 5, offered at any enchanting-table power, so wolf armor always has something to roll.
+
+Wisdom (colbycraft:wisdom)
+------------------------------------------------------------------
+- Melee weapons, I-III. Kills with it in the main hand drop +15% / +30% / +50% XP, multiplied on top of the 1.5x mob
+  XP bonus (1.725x / 1.95x / 2.25x vanilla). Kills credited to a pet don't count. Exclusive with Looting; Looting's
+  rarity and costs.
+
+Deep Quiver (colbycraft:deep_quiver)
+------------------------------------------------------------------
+- Bows and crossbows, I-III. Each shot has a 25% / 40% / 50% chance not to use up its arrow (for a crossbow, rolled
+  when it loads). No arrow from a Deep Quiver weapon can be picked back up, whether or not it used one up.
+- Exclusive with Infinity and Mending. Weight 1, as rare as Infinity.
+
+Removed enchantments
+------------------------------------------------------------------
+- Bane of Arthropods and Fire Protection are gone. They can't come from the enchanting table, anvil books, villager
+  trades, loot or mob equipment, and they apply to nothing. (The IDs still exist so that /enchant and old data don't
+  break.)
+- Desert librarians offer Sharper Fangs where they offered Fire Protection, and plains librarians offer Bane of the
+  Living where they offered Bane of Arthropods. Trial chamber armor no longer comes with Fire Protection, and their
+  reward chests offer Bane of the Living in Bane of Arthropods' place.
+
+Wolf armor enchanting
+------------------------------------------------------------------
+- Wolf armor can be enchanted at an enchanting table, with iron armor's enchantability (9): Sharper Fangs, Thorns and
+  Unbreaking. Thorns and Unbreaking also go on by book. Mending does not (nothing would ever mend wolf armor).
+
+
+2. COMBAT AND HOSTILE MOBS
+==================================================================
+
+Creepers
+------------------------------------------------------------------
+- Max health 60, but 1 while the fuse is lit (from getting close or from flint and steel), until the fuse has wound
+  all the way back down. Once it is fully out, a creeper is back to a full 60 even if it was hurt before.
+- Follow range 32, step height 1.2 (clears a full block), jump strength x1.5, explosion radius 4 (8 charged).
+- Only 35% of natural spawn attempts succeed. A second creeper within 24 blocks is allowed half the time; never a third.
+- Freeze when watched: while any player has a clear sight line to it (40 blocks, within 90 degrees of where they're
+  looking, to any of 9 points on its hitbox), it stops dead and can't move, target anyone or start its fuse. "Any
+  player" means anyone, not just its target. Its momentum and path are cleared, but it can still be knocked back.
+  - Glass (all, tinted included), panes, iron bars, chains, fences, gates, scaffolding, ice, barriers, light blocks,
+    copper grates, spawners, trial spawners, vaults, mangrove roots, slime and honey blocks don't block the sight
+    line. Up to 2 leaf blocks don't either (a third does). Slabs, stairs and walls do.
+  - It only counts as unwatched after 4 unwatched ticks in a row.
+  - A fuse that started while unwatched keeps going and explodes on schedule. That exception ends the moment the
+    fuse stops climbing.
+- Chase: while targeting a player it re-paths straight at them at 2.5x speed, every 3 ticks or after they move 0.75
+  blocks. Within 2 blocks it hands over to vanilla's own melee and swell behavior.
+- When it stops being watched, it re-targets the nearest player it can see within its follow range.
+- After losing sight of its target it keeps walking to their last position for 3 seconds, if that is within 16 blocks.
+- Flees cats within 12 blocks.
+- Charged creepers are never frozen.
+- Death messages name a charged creeper "Charged Creeper" (e.g. "Steve was blown up by Charged Creeper"), including
+  later messages like "was doomed to fall by". A named creeper keeps its name.
+
+Skeletons (plain skeletons only, not strays, bogged, parched or wither skeletons)
+------------------------------------------------------------------
+- Movement x0.2 while targeting: they snipe from where they stand.
+- Follow range 32. A target is dropped once it's more than 32 blocks away or more than 10 blocks above or below.
+- Shots are exactly 120 ticks (6 s) apart on Easy/Normal and 100 ticks (5 s) on Hard. Every draw that starts ends in
+  an arrow.
+- Arrows leave at 4x speed, aimed straight at the target's eyes with no arc and no spread.
+- With no target, a skeleton takes whoever last hurt it, then the nearest player, if either is in range and in view.
+- Damage is a flat 3 / 4 / 5 (Easy / Normal / Hard), for arrows and melee alike.
+
+Endermen
+------------------------------------------------------------------
+- Never pick up blocks (placing a carried one is unchanged).
+- Dodge: a 50% chance to dodge a player's melee hit entirely. The Enderman teleports 3-7 blocks away, 65% of the time
+  into a 30-degree cone behind the attacker (with a custom sound), and turns on the attacker.
+- Pillar punish: a hit from a player standing at least a block higher has a 50% chance of a counter instead. The
+  Enderman teleports behind them, hits them with heavy knockback and returns 0.4 s later.
+- Aggro teleport: the moment it turns hostile toward a player (stared at, hit, or a broken End Crystal), it teleports
+  to a spot 2-5 blocks from them, facing them, with a custom sound. At most once per 5 seconds per Enderman. If a dodge
+  or counter already moved it, that move stands and only the sound plays.
+
+Other mobs
+------------------------------------------------------------------
+- Spiders move 1.5x as fast. Cave spiders are unchanged.
+- Every natural zombie spawn brings one extra zombie with it.
+- A Drowned's thrown trident deals half damage. Its melee, and players' tridents, are unchanged.
+- Iron Golems drop nothing.
+- Shulkers hit by a shulker bullet still teleport but never leave a copy behind.
+- Hostile spawn cooldown: once any hostile mob (anything Enemy, including slimes, ghasts, shulkers, phantoms and
+  hoglins) spawns naturally, no hostile mob may spawn naturally within 6 blocks (X/Z, any height) for 5 minutes.
+  Spawners, spawn eggs and breeding are unaffected.
+
+Weapons and shields
+------------------------------------------------------------------
+- Mace: a hit's damage before armor is capped at 40.
+- Spear: the charge bonus is capped at 5x the hit without it (attack damage plus Sharpness).
+- Shield break: a blocked hit worth more than 12 (before the shield) disables the shield for 5 seconds with the
+  break sound, as an axe does. Any hit: melee, projectile or explosion, from mobs or players.
+
+Beds and respawn anchors
+------------------------------------------------------------------
+- Used in the wrong dimension, they explode at power 1 with no fire, instead of power 5 with fire.
+
+Ender Dragon fight
+------------------------------------------------------------------
+- While a dragon is alive, every 30 seconds one empty pillar (chosen at random) gets its End Crystal back. Pillars
+  whose bedrock is gone, and ones in unloaded chunks, are skipped. Nothing respawns once the dragon is dead or during
+  the respawn ritual.
+- Destroying a crystal by hand or with your own projectile turns one random Enderman within 64 blocks on you.
+- Arriving in the End (or logging in there) while a dragon is alive plays a custom 7.7-second clip to you only.
+
+Lightning
+------------------------------------------------------------------
+- During a thunderstorm every loaded chunk gets a second, independent 1-in-100,000 strike roll each tick, so strikes
+  are about twice as common. Like vanilla's, the strike goes to the nearest exposed lightning rod within 128 blocks,
+  otherwise to the highest block in a random column of the chunk.
+
+
+3. TOOLS, ARMOR, ANVILS AND ENCHANTMENTS
+==================================================================
+
+Durability, damage and speed
+------------------------------------------------------------------
+- See the quick-reference table. These are the items' own defaults, so tooltips show the new values natively and
+  every new item has them from the start. Gold gear is unchanged.
+
+Unbreaking
+------------------------------------------------------------------
+- Each point of damage is kept with chance 1 / (1 + L/3): 75% / 60% / 50% for I / II / III, on every item that can
+  take it and every way an item can lose durability, armor included (vanilla armor used a gentler curve).
+
+Mending and Thorns
+------------------------------------------------------------------
+- Mending repairs 1 durability per XP instead of 2, and can't go on an Elytra by any route. An anvil offers no result
+  when Mending is all the second item would add to an Elytra.
+- Thorns no longer costs the armor any durability when it triggers.
+
+Anvils
+------------------------------------------------------------------
+- Iron, gold and diamond gear is repaired by a block of its material, 75% each, using as many as needed (at most 2).
+  Ingots and diamonds no longer repair it. Netherite gear takes a Netherite Ingot on the same terms, a trident a Heart
+  of the Sea, and the Warden Helmet an Echo Shard.
+- One Phantom Membrane fully repairs an Elytra.
+- Other gear repaired with a material (copper, leather, wood, stone, chainmail, shields, the mace, turtle shells, wolf
+  armor...) keeps vanilla's 25% per unit.
+- Two penalties. Every material repair charges a repair penalty plus 1 level per unit, and raises that penalty n ->
+  ceil(1.5n + 1): 0, 1, 3, 6, 10, 16, 25, 39. That allows 7 repairs before "Too Expensive!" (vanilla allowed 6).
+  Combining (books, or two items) uses only vanilla's penalty, priced and raised as in vanilla (n -> 2n+1). Neither
+  is charged for the other kind of work. A combined item keeps the higher of each.
+- "Too Expensive!" (40 levels) still applies, except in Creative.
+- Renaming is free. On its own it costs 0 levels; alongside other work it adds nothing. A new name typed alongside a
+  block repair is not applied (as in the plugin).
+- A grindstone resets vanilla's penalty as usual and leaves the repair penalty alone.
+
+
+4. CRAFTING AND RECIPES
+==================================================================
+- Gear from iron, gold and diamond: one of the material slots takes a block of it instead (tools, weapons and the
+  shield), or two slots (armor). The block can go in any of those slots and the rest stay ingots. For example, a
+  diamond pickaxe is 1 Diamond Block + 2 Diamonds + 2 Sticks. Each is a single recipe with one recipe-book entry.
+- Enchanting Table: both Diamonds become Diamond Blocks.
+- Netherite Block: 4 Netherite Ingots in a 2x2. Note that un-crafting a Netherite Block still gives vanilla's 9
+  ingots, which makes ingots duplicable. This was inherited unchanged from the plugin.
+- Netherite smithing upgrades take a Netherite Block instead of an ingot.
+- Chainmail armor: new recipes, the usual armor shapes made of Chains.
+- Leather armor: Leather (or Rotten Flesh) + String + Planks, in the usual armor shapes.
+- Tipped arrows: 8 Arrows around a Splash Potion (not a Lingering one).
+- Shulker Box: a Chest surrounded by 8 Shulker Shells.
+- Green Dye: Yellow Dye + Blue Dye = 2 Green Dye (cactus smelting still works).
+- More per craft: Rails 32, Powered Rails 16, wooden trapdoors 4, iron and copper trapdoors 2, Chains 2.
+- Armor trim templates duplicate with 7 Leather instead of 7 Diamonds.
+- Every recipe unlocks in the recipe book as soon as you hold one of each of its different ingredients (quantity
+  doesn't matter). This is on top of vanilla's own unlocks. Special recipes with no fixed ingredients are left to vanilla.
+
+
+5. VILLAGERS
+==================================================================
+
+Librarians
+------------------------------------------------------------------
+- Novice: 24 Paper -> 1 Emerald, and 9 Emeralds -> 1 Bookshelf.
+- Apprentice: 4 Books -> 1 Emerald, and 1 Emerald -> 1 Lantern.
+- Journeyman: either 5 Ink Sacs -> 1 Emerald or 1 Emerald -> 4 Glass (fixed per villager), and one enchanted book.
+- Expert: 2 Book and Quills -> 1 Emerald, and either Clock for 5 Emeralds or Compass for 4 (fixed per villager). No book.
+- Master: a second enchanted book, never repeating the first's enchantment. Vanilla's own master trades are kept.
+- Books, with trade_rebalance on: from the villager's biome pool, its regular enchants at level 1-2 for 5-32 emeralds,
+  plus its strongest enchant at a fixed level for 11-46 emeralds (level III) or 8-33 (lower):
+      Desert Efficiency III, Jungle Unbreaking II, Plains Protection III, Savanna Sharpness III, Snow Silk Touch I,
+      Swamp Thorns II (vanilla: Mending), Taiga Fortune II.
+  Without trade_rebalance: any enchanting-table enchantment at level 1-2 (capped at its max) for 5-32 emeralds.
+- Never Mending or curses. Any enchanted-book trade vanilla tries to add is dropped; trades are topped up whenever a
+  player opens a librarian's menu.
+
+Diamond gear
+------------------------------------------------------------------
+- Any trade selling a diamond sword, spear, pickaxe, axe, shovel, hoe or armor piece costs double: every ingredient
+  count, emeralds and diamonds alike, capped at 64. Discounts and demand still apply on top.
+
+Cartographers
+------------------------------------------------------------------
+- Journeyman cartographers always offer both the Ocean Explorer Map and the Trial Explorer Map (the "Compass -> Emerald"
+  trade is removed from that level's pool).
+
+
+6. FARMING AND FOOD
+==================================================================
+- Crops (#minecraft:crops: wheat, carrots, potatoes, beetroot, pumpkin and melon stems, torchflower, pitcher crop)
+  need a clear sky (sky light 15). Glass, trapdoors and bars still let light through, but a solid roof stops them.
+- Half growth at night (by the world clock) and during thunderstorms.
+- No crop may grow more than 2 stages ahead of the least-grown same-kind crop within 4 blocks, so a field matures
+  together. A single replanted crop briefly holds its neighbours back.
+- Bone meal is exempt from all of this, and a mature stem's pumpkin or melon appears at vanilla's rate.
+- Bred babies (animals and villagers) take 3x as long to grow up.
+- Doubled saturation: raw and cooked beef, pork, chicken, mutton and rabbit; carrots, potatoes, baked potatoes,
+  beetroot, melon slices and bread. Hunger restored is unchanged.
+
+
+7. DEATH, XP AND SLEEP
+==================================================================
+
+Death
+------------------------------------------------------------------
+- Kept on death: swords, spears, pickaxes, axes, hoes, shovels, every armor piece (Warden Helmet included), shields,
+  bows, crossbows, tridents, elytra, maces, fishing rods, spyglasses, shears, flint and steel, brushes, carrot and
+  warped fungus on a stick, and arrows (plain, spectral, tipped). They go back into your inventory when you respawn,
+  and anything that doesn't fit drops at your feet. Curse of Vanishing still destroys an item.
+- Kept gear is saved on the player, so quitting on the death screen or a server restart doesn't lose it.
+- No XP orbs drop. You lose 3 levels (not below 0), and progress into the level resets.
+- Items that do drop take 10 minutes to despawn (of loaded time).
+
+Mob XP and the XP cap
+------------------------------------------------------------------
+- Every mob drops 50% more XP, rounded up or down at random in proportion (a 5-XP mob drops 7 or 8, averaging 7.5).
+  Wisdom multiplies on top.
+- Each player can gain at most 1000 XP points per 10-minute window. Windows are fixed by the clock (:00, :10, :20 ...)
+  and shared by everyone. Only XP from orbs counts, Mending included: an orb gives only what's left in the window,
+  to Mending and the player together, and the rest is lost. /xp and advancement rewards are not capped.
+- Reaching the cap is announced in chat (with the time left) and logged. After that, every swallowed orb shows "XP cap
+  reached - resets in m:ss" above the hotbar, at most once a second. A capped player who rejoins is told again, and
+  everyone who hit the cap is told when it resets. The count is kept in memory: relogging doesn't reset it, a restart does.
+- The first Ender Dragon killed in an End lifts the cap for everyone there, from the killing blow until 60 seconds
+  after its body disappears (announced when it lifts, when the 60 seconds start, and when it returns).
+
+Sleep streaks
+------------------------------------------------------------------
+- Sleeping through the night on consecutive nights builds a streak. From the 2nd night in a row, each night adds a 25%
+  chance of a 20-minute thunderstorm right after waking (25% / 50% / 75% / certain on the 5th). A storm, or a night
+  nobody sleeps through, resets the streak.
+- Nobody can sleep during a thunderstorm ("You can't sleep through a thunderstorm."). The daytime refusal reads "You
+  can sleep only at night".
+- Nightfall, a slept-through night, a reset at sunrise and the storm coming and going are announced in chat, with the
+  storm odds for the coming night. Day and night come from the world clock, not sky brightness.
+
+
+8. WORLD AND DIMENSIONS
+==================================================================
+- Nether portals link 1:1: the X/Z you leave from is the X/Z you arrive at (the Nether's coordinate_scale is 1). The
+  only other thing that uses that scale is "/execute in", which no longer divides positions by 8 either.
+- Nether roof: any player at Y 128 or above in the Nether takes out-of-world damage (4 every 10 ticks), through
+  Creative, Spectator and totems, as below the world.
+- Water evaporates in the End as it does in the Nether (buckets, ice and wet sponges).
+- Beacons: effects reach the full world height. Radius is 10 plus the sum over the pyramid's complete layers: iron
+  +0.3, gold +0.5, emerald +0.7, diamond +2.0, netherite +30.0 per block, rounded up (a full iron tier 4 is 60;
+  full diamond tier 4 is 338). It's a square, measured like vanilla's. A full tier-4 netherite pyramid reaches every
+  player in its dimension. Durations, levels and the beam rule are vanilla's.
+  An active beacon force-loads its chunk, so its effects keep working with nobody nearby; like a spawn chunk, that
+  chunk's mobs, crops and redstone keep running. A beacon that loses its base or beam lets the chunk go. Chunks loaded
+  this way are remembered, so a /forceload is never undone.
+- Shulker boxes can't be put into an ender chest by any route. Ones already inside can be taken out.
+- A dropped stack of concrete powder that sits in water for 3 seconds becomes concrete of the same color and count.
+
+
+9. LOOT
+==================================================================
+- Fishing: an enchanted book is 1 in 12 of treasure catches instead of 1 in 6. The other five treasures share the rest
+  in their usual proportions.
+- Fortune on ores (coal, copper, diamond, emerald, gold, iron, lapis, nether gold, nether quartz, deepslate variants,
+  amethyst clusters) multiplies the drop by a value from this table:
+      Fortune I    1x 60%, 2x 40%                    (vanilla 1x 66.7%, 2x 33.3%)
+      Fortune II   1x 40%, 2x 50%, 3x 10%            (vanilla 1x 50%, 2x 25%, 3x 25%)
+      Fortune III  1x 20%, 2x 60%, 3x 10%, 4x 10%    (vanilla 1x 40%, 2x/3x/4x 20% each)
+  Higher levels use vanilla's formula. Silk Touch is unchanged.
+- Lapis Ore drops 1 lapis without Fortune, like the other ores.
+- Fortune doesn't affect crops (wheat and beetroot seeds, carrots, potatoes, nether wart, melon slices).
+- End City treasure: each diamond gear piece weight 3 -> 1, gold ingot 15 -> 20, iron ingot 10 -> 15, diamond 5 -> 7,
+  emerald 2 -> 3. Diamond gear is enchanted only from the enchanting-table pool (no Mending, curses or Frost Walker).
+- Creepers drop 0-5 gunpowder (Looting adds 0-1 per level, as in vanilla).
+- Blazes killed by a player drop 0-2 rods (Looting as in vanilla). A blaze rod smelts 16 items.
+
+
+10. PETS AND ANIMALS
+==================================================================
+- Tamed wolves: 100 max health, 1.5x attack damage.
+- Wolves defend you. A hostile mob bitten by a tamed wolf turns on that wolf. A standing tamed wolf with nothing to do,
+  whose owner is within 24 blocks and in Survival or Adventure, attacks the nearest hostile mob it can see within 16
+  blocks of the owner (checked twice a second). Creepers, ghasts, phantoms, vexes, blazes, wardens, endermen,
+  piglins and zombified piglins are left alone.
+- Cats: 20 max health and nine lives. A blow that would kill a cat spends a life instead: full health, fire out, the
+  totem sound. The ninth such blow is final. /kill, the void and the world border kill outright.
+- Horses spawn with 40-60 max health (40 + 0-10 + 0-10, so most land near 50). Foals inherit from their parents on
+  that range. Donkeys, mules and skeleton/zombie horses are unchanged.
+- A harnessed Happy Ghast has 100 max health and flies at 6 blocks/sec when ridden. Taking the harness off brings
+  both back to vanilla (and health down to 20).
+- Tamed pets (wolves, cats, parrots, horses, llamas, camels...) and all happy ghasts make ambient sounds a quarter as
+  often, with the same irregular timing stretched out. Hurt and death sounds are unchanged.
+
+
+11. CLIENT-SIDE DISPLAYS AND SOUNDS
+==================================================================
+- Health labels: tamed pets always show "current/max" health above them. Hostile mobs and untamed animals show it
+  while you look straight at them (within 40 blocks, with a clear line of sight).
+- A wolf wearing armor shows the armor's remaining/max durability above its health, smaller and in aqua.
+- Every cat shows its lives remaining in gold ("9 lives", "1 life").
+- These are drawn by the client, so they never exist as entities in the world.
+- The shield sits a little lower in first person (Y -4 compared to vanilla). Blocking and every other view are unchanged.
+- Custom sounds: the Enderman behind-you dodge, the Enderman aggro teleport, and the End dragon arrival clip.
+- Holding a torch lights up the area around you for nearby players. It's only shown, never placed, so it doesn't stop
+  mob spawns.
+- /lightdebug [radius] [block|total]: marks every spot within the radius (default 12, max 32, 4 up and down) where a
+  mob could stand and the light is 0, with a red X only you can see. Running it bare toggles it. Anyone can use it.
+
+
+12. ADVANCEMENTS (the "ColbyCraft" tab)
+==================================================================
+- ColbyCraft (root): completes on its own the first tick you're in the world. Silent.
+- Dying Grace: 40 deaths. Great Scott!: 200 deaths. Counted from any deathCount scoreboard objective (the highest if
+  there are several), or else your deaths statistic. Checked after each death and on joining.
+- Oh Neptune: repair a trident with a Heart of the Sea (on taking it from the anvil).
+- Fallen Angel: kill a charged creeper.
+- Copper is the new Iron: craft any copper tool or weapon.
+- Prison Break: kill a Warden.
+- Wallhacks: craft the Warden Helmet.
+- Gambling Addiction: sleep through a night when the storm chance was 100%.
+- Add Some Rebar!: turn concrete powder into concrete by throwing it into water.
+
+
+DIFFERENCES FROM THE PAPER PLUGIN
+==================================================================
+- Install the mod on the server and on every client. The plugin's self-hosted resource pack, its config.yml and the
+  resource-pack prompt are gone: textures, models, sounds and translations ship in the mod.
+- Warden Heart, Warden Helmet, Bane of the Living and Sharper Fangs have their own IDs (section 1). Bane of Arthropods
+  and Fire Protection are removed rather than renamed.
+- /customgive is gone; vanilla /give works for the mod's items.
+- Built for a fresh world: none of the plugin's one-time conversions are included (old Fire Protection books, scaling up
+  existing horses, re-pricing old villager trades, the anvil penalty reset, cleaning up old labels and pet names).
+- Health, armor and lives labels are drawn by the client instead of invisible armor stands and text displays.
+- The Warden Helmet's glow is drawn by the wearer's client instead of faked with per-player packets.
+- Block gear recipes are one recipe each instead of one per block position (255 recipes, 201 hidden).
+- Fortune on ores now multiplies the base drop. The plugin set the count to the table's number outright, which made
+  Fortune worse than no Fortune on copper, nether gold and amethyst (their base is 2-5 or 4).
+- The non-English daytime bed message is vanilla's. The reworded one is an English translation override.
+- The "Charged Creeper" name is translatable instead of fixed English text.
+- Skeleton shot timing now accounts for the bow's own 1-second draw, so shots really land exactly 6 s (5 s on Hard) apart.
+- A cat's revive relies on the hurt cooldown that the killing hit already started. Bigger hits can still get
+  through it, exactly as with an ordinary hit.
+
+
+VERSION NOTES
+==================================================================
+- Requires Minecraft 26.3, Fabric Loader 0.20.1 or newer, Fabric API 0.167.0+26.3 and Java 25.
+- Several data files (enchantments, the End and Nether dimension types, loot tables, recipes) are copies of vanilla
+  26.3's with only the changed values edited. Moving to a new Minecraft version means regenerating them (see
+  tools/README.md) so they don't hold older vanilla definitions.
+- Vanilla comparison values come from 26.3's own data and code. The plugin's crop-growth timings were simulated and
+  apply here unchanged.
