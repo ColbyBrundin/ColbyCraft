@@ -1,0 +1,18 @@
+{
+	"schemaVersion": 1,
+	"id": "colbycraft-test",
+	"version": "1.0.0",
+	"name": "ColbyCraft Tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"com.colbycraft.test.SmokeTests"
+		],
+		"fabric-client-gametest": [
+			"com.colbycraft.test.client.ClientScreenshotTests"
+		]
+	},
+	"depends": {
+		"colbycraft": "*"
+	}
+}

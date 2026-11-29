@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "colbycraft",
+	"version": "${version}",
+	"name": "ColbyCraft",
+	"description": "Gameplay overhaul for the ColbyCraft server (Fabric port of the VanillaKFC plugin). Required on both client and server.",
+	"authors": ["Colby Brundin"],
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["com.colbycraft.ColbyCraft"],
+		"client": ["com.colbycraft.client.ColbyCraftClient"]
+	},
+	"mixins": [
+		"colbycraft.mixins.json",
+		{
+			"config": "colbycraft.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
