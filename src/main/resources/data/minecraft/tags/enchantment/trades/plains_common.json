@@ -1,0 +1,8 @@
+{
+  "replace": true,
+  "values": [
+    "minecraft:punch",
+    "minecraft:smite",
+    "colbycraft:bane_of_the_living"
+  ]
+}

@@ -1,6 +1,11 @@
 package com.colbycraft;
 
+import com.colbycraft.items.ItemDefaults;
+import com.colbycraft.loot.OreFortuneFunction;
+import com.colbycraft.recipe.AnySlotShapedRecipe;
 import net.fabricmc.api.ModInitializer;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,6 +20,9 @@ public class ColbyCraft implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, id("any_slot_shaped"), AnySlotShapedRecipe.SERIALIZER);
+		Registry.register(BuiltInRegistries.LOOT_FUNCTION_TYPE, id("ore_fortune"), OreFortuneFunction.MAP_CODEC);
+		ItemDefaults.register();
 		LOGGER.info("ColbyCraft initialised");
 	}
 }

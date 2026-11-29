@@ -1,0 +1,19 @@
+{
+  "type": "colbycraft:any_slot_shaped",
+  "category": "equipment",
+  "pattern": [
+    "WoW",
+    "WWW",
+    " W "
+  ],
+  "key": {
+    "W": "#minecraft:wooden_tool_materials",
+    "o": "minecraft:iron_ingot"
+  },
+  "slot_key": "o",
+  "replacement": "minecraft:iron_block",
+  "count": 1,
+  "result": {
+    "id": "minecraft:shield"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "replace": true,
+  "values": [
+    "minecraft:sharpness",
+    "minecraft:smite",
+    "colbycraft:bane_of_the_living",
+    "minecraft:impaling",
+    "minecraft:density",
+    "minecraft:breach"
+  ]
+}

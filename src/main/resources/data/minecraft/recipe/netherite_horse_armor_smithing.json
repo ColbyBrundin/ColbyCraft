@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "minecraft:netherite_block",
+  "base": "minecraft:diamond_horse_armor",
+  "result": {
+    "id": "minecraft:netherite_horse_armor"
+  },
+  "template": "minecraft:netherite_upgrade_smithing_template"
+}

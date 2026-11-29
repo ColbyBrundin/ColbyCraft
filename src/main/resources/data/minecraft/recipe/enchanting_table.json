@@ -1,0 +1,20 @@
+{
+  "type": "colbycraft:any_slot_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "D#D",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:obsidian",
+    "B": "minecraft:book",
+    "D": "minecraft:diamond"
+  },
+  "slot_key": "D",
+  "replacement": "minecraft:diamond_block",
+  "count": 2,
+  "result": {
+    "id": "minecraft:enchanting_table"
+  }
+}

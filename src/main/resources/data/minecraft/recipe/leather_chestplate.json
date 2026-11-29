@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "L": [
+      "minecraft:leather",
+      "minecraft:rotten_flesh"
+    ],
+    "S": "minecraft:string",
+    "P": "#minecraft:planks"
+  },
+  "pattern": [
+    "S S",
+    "LPL",
+    "LPL"
+  ],
+  "result": {
+    "id": "minecraft:leather_chestplate"
+  }
+}

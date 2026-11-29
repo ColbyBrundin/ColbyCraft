@@ -1,0 +1,8 @@
+{
+  "replace": true,
+  "values": [
+    "minecraft:protection",
+    "minecraft:blast_protection",
+    "minecraft:projectile_protection"
+  ]
+}

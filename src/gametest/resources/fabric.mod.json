@@ -6,7 +6,10 @@
 	"environment": "*",
 	"entrypoints": {
 		"fabric-gametest": [
-			"com.colbycraft.test.SmokeTests"
+			"com.colbycraft.test.SmokeTests",
+			"com.colbycraft.test.ItemDataTests",
+			"com.colbycraft.test.RecipeTests",
+			"com.colbycraft.test.LootTests"
 		],
 		"fabric-client-gametest": [
 			"com.colbycraft.test.client.ClientScreenshotTests"

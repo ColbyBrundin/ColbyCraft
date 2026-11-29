@@ -1,0 +1,17 @@
+{
+  "type": "colbycraft:any_slot_shaped",
+  "category": "equipment",
+  "pattern": [
+    "X X",
+    "X X"
+  ],
+  "key": {
+    "X": "minecraft:gold_ingot"
+  },
+  "slot_key": "X",
+  "replacement": "minecraft:gold_block",
+  "count": 2,
+  "result": {
+    "id": "minecraft:golden_boots"
+  }
+}

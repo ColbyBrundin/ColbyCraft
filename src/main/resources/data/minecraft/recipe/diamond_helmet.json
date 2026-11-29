@@ -1,0 +1,17 @@
+{
+  "type": "colbycraft:any_slot_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XXX",
+    "X X"
+  ],
+  "key": {
+    "X": "minecraft:diamond"
+  },
+  "slot_key": "X",
+  "replacement": "minecraft:diamond_block",
+  "count": 2,
+  "result": {
+    "id": "minecraft:diamond_helmet"
+  }
+}

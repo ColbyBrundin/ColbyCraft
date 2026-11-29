@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "L": [
+      "minecraft:leather",
+      "minecraft:rotten_flesh"
+    ],
+    "S": "minecraft:string"
+  },
+  "pattern": [
+    "LLL",
+    "S S"
+  ],
+  "result": {
+    "id": "minecraft:leather_helmet"
+  }
+}
