@@ -25,6 +25,6 @@
   "slots": [
     "any"
   ],
-  "supported_items": "#minecraft:enchantable/durability",
+  "supported_items": "#colbycraft:enchantable/mending",
   "weight": 2
 }

@@ -6,6 +6,8 @@ import com.colbycraft.items.WardenHelmet;
 import com.colbycraft.mobs.CreeperBrain;
 import com.colbycraft.mobs.EndermanRules;
 import com.colbycraft.mobs.SkeletonRules;
+import com.colbycraft.progression.DeathRules;
+import com.colbycraft.progression.XpCap;
 import com.colbycraft.util.Scheduler;
 import com.colbycraft.world.DragonFight;
 import com.colbycraft.loot.OreFortuneFunction;
@@ -33,6 +35,7 @@ public class ColbyCraft implements ModInitializer {
 		Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, id("any_slot_shaped"), AnySlotShapedRecipe.SERIALIZER);
 		Registry.register(BuiltInRegistries.LOOT_FUNCTION_TYPE, id("ore_fortune"), OreFortuneFunction.MAP_CODEC);
 		ModSounds.register();
+		ModComponents.register();
 		ModItems.register();
 		ItemDefaults.register();
 		PayloadTypeRegistry.clientboundPlay().register(WardenGlowPayload.TYPE, WardenGlowPayload.CODEC);
@@ -46,6 +49,10 @@ public class ColbyCraft implements ModInitializer {
 		CreeperBrain.register();
 		SkeletonRules.register();
 		EndermanRules.register();
+
+		// Progression
+		DeathRules.register();
+		XpCap.register();
 
 		// World
 		DragonFight.register();
