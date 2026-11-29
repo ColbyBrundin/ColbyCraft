@@ -6,5 +6,6 @@ public class ColbyCraftClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		WardenGlowClient.register();
+		HealthLabels.register();
 	}
 }

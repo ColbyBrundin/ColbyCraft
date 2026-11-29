@@ -3,6 +3,7 @@
 	"package": "com.colbycraft.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
+		"AbstractHorseMixin",
 		"AbstractSkeletonMixin",
 		"AnvilMenuAccessor",
 		"AnvilMenuMixin",
@@ -10,6 +11,7 @@
 		"BeaconBlockEntityMixin",
 		"BedExplosionMixin",
 		"BreedingGrowthMixin",
+		"CatMixin",
 		"CreeperAccessor",
 		"CreeperMixin",
 		"CropRandomTickMixin",
@@ -24,6 +26,7 @@
 		"LivingEntityDropMixin",
 		"LivingEntityHurtMixin",
 		"MobAccessor",
+		"MobAmbientSoundMixin",
 		"MobMixin",
 		"PlayerDeathMixin",
 		"ProjectileWeaponItemMixin",
@@ -36,7 +39,8 @@
 		"SlotMixin",
 		"SpiderMixin",
 		"VillagerBreedingMixin",
-		"VillagerTradesMixin"
+		"VillagerTradesMixin",
+		"WolfMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

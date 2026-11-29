@@ -5,6 +5,7 @@ import com.colbycraft.items.ModItems;
 import com.colbycraft.items.WardenHelmet;
 import com.colbycraft.mobs.CreeperBrain;
 import com.colbycraft.mobs.EndermanRules;
+import com.colbycraft.mobs.PetRules;
 import com.colbycraft.mobs.SkeletonRules;
 import com.colbycraft.progression.DeathRules;
 import com.colbycraft.progression.DeathMilestones;
@@ -55,6 +56,7 @@ public class ColbyCraft implements ModInitializer {
 		CreeperBrain.register();
 		SkeletonRules.register();
 		EndermanRules.register();
+		PetRules.register();
 
 		// Progression
 		DeathRules.register();

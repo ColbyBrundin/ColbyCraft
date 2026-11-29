@@ -13,7 +13,8 @@
 			"com.colbycraft.test.CustomItemTests",
 			"com.colbycraft.test.MobTests",
 			"com.colbycraft.test.ProgressionTests",
-			"com.colbycraft.test.WorldTests"
+			"com.colbycraft.test.WorldTests",
+			"com.colbycraft.test.PetTests"
 		],
 		"fabric-client-gametest": [
 			"com.colbycraft.test.client.ClientScreenshotTests"

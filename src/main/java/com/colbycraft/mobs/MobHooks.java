@@ -5,6 +5,7 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.equine.AbstractHorse;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.entity.monster.Enemy;
@@ -34,7 +35,6 @@ public final class MobHooks {
 		if (mob instanceof Enderman enderman) {
 			EndermanRules.onTargetChanging(enderman, from, to);
 		}
-		WolfAggro.onTargetChanging(mob, from, to);
 	}
 
 	public static boolean allowNaturalSpawn(Mob mob, LevelAccessor level) {
@@ -48,6 +48,9 @@ public final class MobHooks {
 	}
 
 	public static void afterFinalizeSpawn(Mob mob, ServerLevelAccessor level, EntitySpawnReason reason) {
+		if (mob instanceof AbstractHorse horse) {
+			PetRules.onHorseSpawn(horse, reason);
+		}
 		if (reason != EntitySpawnReason.NATURAL) {
 			return;
 		}
