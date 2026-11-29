@@ -3,6 +3,22 @@
 	"package": "com.colbycraft.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
+		"AbstractSkeletonMixin",
+		"BedExplosionMixin",
+		"CreeperAccessor",
+		"CreeperMixin",
+		"EndCrystalMixin",
+		"EndermanTakeBlockGoalMixin",
+		"EntityTypeNameMixin",
+		"LivingEntityHurtMixin",
+		"MobAccessor",
+		"MobMixin",
+		"RespawnAnchorExplosionMixin",
+		"ServerLevelInvoker",
+		"ServerLevelLightningMixin",
+		"ShulkerMixin",
+		"SkeletonMixin",
+		"SpiderMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

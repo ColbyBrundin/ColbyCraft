@@ -3,6 +3,11 @@ package com.colbycraft;
 import com.colbycraft.items.ItemDefaults;
 import com.colbycraft.items.ModItems;
 import com.colbycraft.items.WardenHelmet;
+import com.colbycraft.mobs.CreeperBrain;
+import com.colbycraft.mobs.EndermanRules;
+import com.colbycraft.mobs.SkeletonRules;
+import com.colbycraft.util.Scheduler;
+import com.colbycraft.world.DragonFight;
 import com.colbycraft.loot.OreFortuneFunction;
 import com.colbycraft.net.WardenGlowPayload;
 import com.colbycraft.recipe.AnySlotShapedRecipe;
@@ -32,8 +37,18 @@ public class ColbyCraft implements ModInitializer {
 		ItemDefaults.register();
 		PayloadTypeRegistry.clientboundPlay().register(WardenGlowPayload.TYPE, WardenGlowPayload.CODEC);
 
+		Scheduler.register();
+
 		// Items
 		WardenHelmet.register();
+
+		// Mobs
+		CreeperBrain.register();
+		SkeletonRules.register();
+		EndermanRules.register();
+
+		// World
+		DragonFight.register();
 
 		LOGGER.info("ColbyCraft initialised");
 	}
