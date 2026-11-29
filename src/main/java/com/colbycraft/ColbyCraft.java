@@ -7,9 +7,15 @@ import com.colbycraft.mobs.CreeperBrain;
 import com.colbycraft.mobs.EndermanRules;
 import com.colbycraft.mobs.SkeletonRules;
 import com.colbycraft.progression.DeathRules;
+import com.colbycraft.progression.DeathMilestones;
+import com.colbycraft.progression.RecipeDiscovery;
 import com.colbycraft.progression.XpCap;
 import com.colbycraft.util.Scheduler;
+import com.colbycraft.world.AnimalRules;
 import com.colbycraft.world.DragonFight;
+import com.colbycraft.world.HeldTorchLight;
+import com.colbycraft.world.LightDebug;
+import com.colbycraft.world.SleepStreak;
 import com.colbycraft.loot.OreFortuneFunction;
 import com.colbycraft.net.WardenGlowPayload;
 import com.colbycraft.recipe.AnySlotShapedRecipe;
@@ -53,9 +59,15 @@ public class ColbyCraft implements ModInitializer {
 		// Progression
 		DeathRules.register();
 		XpCap.register();
+		RecipeDiscovery.register();
+		DeathMilestones.register();
 
 		// World
 		DragonFight.register();
+		SleepStreak.register();
+		AnimalRules.register();
+		HeldTorchLight.register();
+		LightDebug.register();
 
 		LOGGER.info("ColbyCraft initialised");
 	}

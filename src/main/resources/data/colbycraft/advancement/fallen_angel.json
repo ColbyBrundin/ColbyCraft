@@ -1,14 +1,26 @@
 {
   "parent": "colbycraft:root",
   "criteria": {
-    "earned": {
-      "trigger": "minecraft:impossible"
+    "killed_charged_creeper": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "minecraft:creeper",
+            "minecraft:nbt": "{powered:1b}"
+          }
+        }
+      }
     }
   },
   "display": {
     "icon": {
       "id": "minecraft:creeper_head",
-      "components": { "minecraft:enchantment_glint_override": true }
+      "components": {
+        "minecraft:enchantment_glint_override": true
+      }
     },
     "title": "Fallen Angel",
     "description": "Kill a charged creeper.",

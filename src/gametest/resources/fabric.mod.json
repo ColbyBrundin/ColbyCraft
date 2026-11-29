@@ -12,7 +12,8 @@
 			"com.colbycraft.test.LootTests",
 			"com.colbycraft.test.CustomItemTests",
 			"com.colbycraft.test.MobTests",
-			"com.colbycraft.test.ProgressionTests"
+			"com.colbycraft.test.ProgressionTests",
+			"com.colbycraft.test.WorldTests"
 		],
 		"fabric-client-gametest": [
 			"com.colbycraft.test.client.ClientScreenshotTests"
