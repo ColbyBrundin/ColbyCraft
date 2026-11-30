@@ -76,7 +76,7 @@ Anvil penalties                                      | one, n -> 2n+1          |
                                                                                   material repairs; vanilla's for combining
 Anvil rename                                         | penalty + 1 level       | free
 Enchanting Table recipe                              | 2 Diamonds              | 2 Diamond Blocks
-Netherite Block recipe                               | 9 ingots                | 4 ingots (2x2)
+Netherite Block <-> Netherite Ingots                  | 9 ingots each way       | 4 ingots each way (2x2)
 Netherite smithing upgrade                           | + Netherite Ingot       | + Netherite Block
 Rail / Powered Rail per craft                        | 16 / 6                  | 32 / 16
 Wooden / iron / copper trapdoor per craft            | 2 / 1 / 1               | 4 / 2 / 2
@@ -303,8 +303,7 @@ Anvils
   shield), or two slots (armor). The block can go in any of those slots and the rest stay ingots. For example, a
   diamond pickaxe is 1 Diamond Block + 2 Diamonds + 2 Sticks. Each is a single recipe with one recipe-book entry.
 - Enchanting Table: both Diamonds become Diamond Blocks.
-- Netherite Block: 4 Netherite Ingots in a 2x2. Note that un-crafting a Netherite Block still gives vanilla's 9
-  ingots, which makes ingots duplicable. This was inherited unchanged from the plugin.
+- Netherite Block: 4 Netherite Ingots in a 2x2, and it un-crafts back into those 4 (vanilla: 9 each way).
 - Netherite smithing upgrades take a Netherite Block instead of an ingot.
 - Chainmail armor: new recipes, the usual armor shapes made of Chains.
 - Leather armor: Leather (or Rotten Flesh) + String + Planks, in the usual armor shapes.
@@ -490,8 +489,6 @@ DIFFERENCES FROM THE PAPER PLUGIN
 - Health, armor and lives labels are drawn by the client instead of invisible armor stands and text displays.
 - The Warden Helmet's glow is drawn by the wearer's client instead of faked with per-player packets.
 - Block gear recipes are one recipe each instead of one per block position (255 recipes, 201 hidden).
-- Fortune on ores now multiplies the base drop. The plugin set the count to the table's number outright, which made
-  Fortune worse than no Fortune on copper, nether gold and amethyst (their base is 2-5 or 4).
 - The non-English daytime bed message is vanilla's. The reworded one is an English translation override.
 - The "Charged Creeper" name is translatable instead of fixed English text.
 - Skeleton shot timing now accounts for the bow's own 1-second draw, so shots really land exactly 6 s (5 s on Hard) apart.

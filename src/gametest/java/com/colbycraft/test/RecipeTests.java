@@ -68,6 +68,7 @@ public class RecipeTests {
 	public void otherRecipes(GameTestHelper helper) {
 		Item N = Items.NETHERITE_INGOT;
 		assertCrafts(helper, Items.NETHERITE_BLOCK, 1, N, N, null, N, N, null, null, null, null);
+		assertCrafts(helper, Items.NETHERITE_INGOT, 4, Items.NETHERITE_BLOCK, null, null, null, null, null, null, null, null);
 		assertCrafts(helper, Items.IRON_CHAIN, 2, null, Items.IRON_NUGGET, null, null, Items.IRON_INGOT, null, null, Items.IRON_NUGGET, null);
 		Item C = Items.IRON_CHAIN;
 		assertCrafts(helper, Items.CHAINMAIL_HELMET, 1, C, C, C, C, null, C, null, null, null);

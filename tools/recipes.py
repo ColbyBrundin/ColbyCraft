@@ -51,6 +51,11 @@ save("minecraft/recipe/netherite_block.json", {
     "key": {"#": "minecraft:netherite_ingot"}, "pattern": ["##", "##"],
     "result": {"id": "minecraft:netherite_block"}}); n += 1
 
+# ...and un-crafts into the same 4, not vanilla's 9 (which would duplicate ingots).
+uncraft = load("recipe/netherite_ingot_from_netherite_block.json")
+uncraft["result"]["count"] = 4
+save("minecraft/recipe/netherite_ingot_from_netherite_block.json", uncraft); n += 1
+
 # Netherite smithing upgrades take a Netherite Block.
 for f in sorted(os.listdir(os.path.join(VAN, "recipe"))):
     if f.startswith("netherite_") and f.endswith("_smithing.json"):
