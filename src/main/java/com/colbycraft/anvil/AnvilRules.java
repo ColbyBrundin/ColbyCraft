@@ -2,6 +2,7 @@ package com.colbycraft.anvil;
 
 import com.colbycraft.ModComponents;
 import com.colbycraft.items.ModItems;
+import com.colbycraft.items.Ruby;
 import com.colbycraft.mixin.AnvilMenuAccessor;
 import com.colbycraft.mixin.ItemCombinerMenuAccessor;
 import com.colbycraft.progression.Advancements;
@@ -20,7 +21,7 @@ import net.minecraft.world.item.Items;
 /**
  * Anvil changes:
  * <ul>
- * <li><b>Block repairs:</b> iron, gold and diamond gear is repaired by a block of
+ * <li><b>Block repairs:</b> iron, gold, diamond and ruby gear is repaired by a block of
  *     its material (75% each, at most 2) instead of ingots, which no longer
  *     work. Netherite gear takes a Netherite Ingot on the same terms. A trident
  *     takes a Heart of the Sea, and the Warden Helmet an Echo Shard, 75% each.</li>
@@ -55,6 +56,8 @@ public final class AnvilRules {
 			Items.GOLDEN_SPEAR, Items.GOLDEN_HELMET, Items.GOLDEN_CHESTPLATE, Items.GOLDEN_LEGGINGS, Items.GOLDEN_BOOTS);
 		tier(Items.DIAMOND, Items.DIAMOND_BLOCK, Items.DIAMOND_SWORD, Items.DIAMOND_PICKAXE, Items.DIAMOND_AXE, Items.DIAMOND_SHOVEL, Items.DIAMOND_HOE,
 			Items.DIAMOND_SPEAR, Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS);
+		tier(Ruby.GEM, Ruby.BLOCK_ITEM, Ruby.SWORD, Ruby.PICKAXE, Ruby.AXE, Ruby.SHOVEL, Ruby.HOE, Ruby.SPEAR,
+			Ruby.HELMET, Ruby.CHESTPLATE, Ruby.LEGGINGS, Ruby.BOOTS);
 		tier(Items.NETHERITE_INGOT, Items.NETHERITE_INGOT, Items.NETHERITE_SWORD, Items.NETHERITE_PICKAXE, Items.NETHERITE_AXE, Items.NETHERITE_SHOVEL,
 			Items.NETHERITE_HOE, Items.NETHERITE_SPEAR, Items.NETHERITE_HELMET, Items.NETHERITE_CHESTPLATE, Items.NETHERITE_LEGGINGS, Items.NETHERITE_BOOTS);
 		REPAIR_MATERIAL.put(Items.TRIDENT, Items.HEART_OF_THE_SEA);

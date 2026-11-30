@@ -1,0 +1,18 @@
+{
+  "type": "colbycraft:any_slot_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XXX",
+    "X X",
+    "X X"
+  ],
+  "key": {
+    "X": "colbycraft:ruby"
+  },
+  "slot_key": "X",
+  "replacement": "colbycraft:ruby_block",
+  "count": 2,
+  "result": {
+    "id": "colbycraft:ruby_leggings"
+  }
+}

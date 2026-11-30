@@ -14,10 +14,12 @@
 			"com.colbycraft.test.MobTests",
 			"com.colbycraft.test.ProgressionTests",
 			"com.colbycraft.test.WorldTests",
-			"com.colbycraft.test.PetTests"
+			"com.colbycraft.test.PetTests",
+			"com.colbycraft.test.RubyTests"
 		],
 		"fabric-client-gametest": [
-			"com.colbycraft.test.client.ClientScreenshotTests"
+			"com.colbycraft.test.client.ClientScreenshotTests",
+			"com.colbycraft.test.client.OreGenerationTest"
 		]
 	},
 	"depends": {

@@ -2,6 +2,7 @@ package com.colbycraft;
 
 import com.colbycraft.items.ItemDefaults;
 import com.colbycraft.items.ModItems;
+import com.colbycraft.items.Ruby;
 import com.colbycraft.items.WardenHelmet;
 import com.colbycraft.mobs.CreeperBrain;
 import com.colbycraft.mobs.EndermanRules;
@@ -44,6 +45,7 @@ public class ColbyCraft implements ModInitializer {
 		ModSounds.register();
 		ModComponents.register();
 		ModItems.register();
+		Ruby.register();
 		ItemDefaults.register();
 		PayloadTypeRegistry.clientboundPlay().register(WardenGlowPayload.TYPE, WardenGlowPayload.CODEC);
 

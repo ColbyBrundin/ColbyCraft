@@ -102,6 +102,8 @@ Blaze rod (player kill, no Looting)                  | 0-1                     |
 Blaze rod as fuel                                    | 12 items                | 16 items
 Shulker boxes in ender chests                        | allowed                 | can't be put in
 Shulker duplication                                  | possible                | never
+Diamond vein size                                    | 1 to ~20 blocks         | 1-4: 6% / 34% / 24% / 36%
+Ruby ore                                             | none                    | Y -64 to 20, most at Y -30
 Beacon reach                                         | 20-50 by tier, limited  | 10 + block sum, full world height;
                                                        height                    whole dimension at full netherite
 
@@ -133,7 +135,22 @@ Warden Helmet (colbycraft:warden_helmet)
   rest use the block they walk on.
 - Its own textures: the icon and the worn armor (equipment asset colbycraft:warden).
 
-Both items are in the ColbyCraft creative tab and can be given with vanilla's /give (e.g. /give @s colbycraft:warden_helmet).
+Both items, and the ruby set below, are in the ColbyCraft creative tab and can be given with vanilla's /give (e.g. /give @s colbycraft:warden_helmet).
+
+Ruby (colbycraft:ruby and colbycraft:ruby_*)
+------------------------------------------------------------------
+- A red gem with its own ore (stone and deepslate), block, sword, spear, pickaxe, axe, shovel, hoe and four armor
+  pieces. The gem, block and gear look like diamond's in red; the ore has iron ore's pattern in red.
+- For now every stat is this mod's iron: durability, damage, speed, mining tier, enchantability, armor and toughness.
+  The ore needs a stone pickaxe and gives no XP when mined. It drops 1 Ruby (the Fortune table in section 9 applies,
+  and Silk Touch gives the ore). Smelting or blasting the ore gives a Ruby and iron's 0.7 XP.
+- 9 Rubies make a Block of Ruby and back. Gear is crafted like iron gear here, with one Block of Ruby in place of a
+  Ruby (two for armor), and repaired at an anvil with Blocks of Ruby (75% each), not Rubies.
+- A Block of Ruby works as a beacon base at iron's +0.3 per block, and a Ruby works as a beacon payment.
+- Generates in every Overworld biome from bedrock (Y -64) to Y 20, most often around Y -30, thinning evenly toward
+  both ends (a triangle over Y -80 to 20, of which the part below bedrock generates nothing). Vein size and number of
+  veins are gold ore's. Measured over 576 chunks: 21 ruby ore per chunk, against 25 gold and 70 iron below Y 80.
+  Only newly generated chunks have it.
 
 Bane of the Living (colbycraft:bane_of_the_living)
 ------------------------------------------------------------------
@@ -281,7 +298,7 @@ Mending and Thorns
 
 Anvils
 ------------------------------------------------------------------
-- Iron, gold and diamond gear is repaired by a block of its material, 75% each, using as many as needed (at most 2).
+- Iron, gold, diamond and ruby gear is repaired by a block of its material, 75% each, using as many as needed (at most 2).
   Ingots and diamonds no longer repair it. Netherite gear takes a Netherite Ingot on the same terms, a trident a Heart
   of the Sea, and the Warden Helmet an Echo Shard.
 - One Phantom Membrane fully repairs an Elytra.
@@ -299,7 +316,7 @@ Anvils
 
 4. CRAFTING AND RECIPES
 ==================================================================
-- Gear from iron, gold and diamond: one of the material slots takes a block of it instead (tools, weapons and the
+- Gear from iron, gold, diamond and ruby: one of the material slots takes a block of it instead (tools, weapons and the
   shield), or two slots (armor). The block can go in any of those slots and the rest stay ingots. For example, a
   diamond pickaxe is 1 Diamond Block + 2 Diamonds + 2 Sticks. Each is a single recipe with one recipe-book entry.
 - Enchanting Table: both Diamonds become Diamond Blocks.
@@ -397,13 +414,18 @@ Sleep streaks
 
 8. WORLD AND DIMENSIONS
 ==================================================================
+- Diamond veins hold 1 to 4 blocks, with these odds in solid rock: 1 block 6%, 2 blocks 34%, 3 blocks 24%, 4 blocks
+  36%. They are vanilla's own odds for those sizes, scaled up to fill 100% now that the larger veins are gone (39% of
+  vanilla's veins were 5 to about 20). There are as many veins as before and at the same heights, and two veins can
+  never touch to form a bigger one. Measured over 576 chunks of the same world: 24.4 -> 16.0 diamond ore per chunk
+  (about a third less). As in vanilla, blocks of a vein that land in a cave are lost. New chunks only.
 - Nether portals link 1:1: the X/Z you leave from is the X/Z you arrive at (the Nether's coordinate_scale is 1). The
   only other thing that uses that scale is "/execute in", which no longer divides positions by 8 either.
 - Nether roof: any player at Y 128 or above in the Nether takes out-of-world damage (4 every 10 ticks), through
   Creative, Spectator and totems, as below the world.
 - Water evaporates in the End as it does in the Nether (buckets, ice and wet sponges).
 - Beacons: effects reach the full world height. Radius is 10 plus the sum over the pyramid's complete layers: iron
-  +0.3, gold +0.5, emerald +0.7, diamond +2.0, netherite +30.0 per block, rounded up (a full iron tier 4 is 60;
+  and ruby +0.3, gold +0.5, emerald +0.7, diamond +2.0, netherite +30.0 per block, rounded up (a full iron tier 4 is 60;
   full diamond tier 4 is 338). It's a square, measured like vanilla's. A full tier-4 netherite pyramid reaches every
   player in its dimension. Durations, levels and the beam rule are vanilla's.
   An active beacon force-loads its chunk, so its effects keep working with nobody nearby; like a spawn chunk, that
@@ -417,7 +439,7 @@ Sleep streaks
 ==================================================================
 - Fishing: an enchanted book is 1 in 12 of treasure catches instead of 1 in 6. The other five treasures share the rest
   in their usual proportions.
-- Fortune on ores (coal, copper, diamond, emerald, gold, iron, lapis, nether gold, nether quartz, deepslate variants,
+- Fortune on ores (coal, copper, diamond, emerald, gold, iron, lapis, nether gold, nether quartz, ruby, deepslate variants,
   amethyst clusters) multiplies the drop by a value from this table:
       Fortune I    1x 60%, 2x 40%                    (vanilla 1x 66.7%, 2x 33.3%)
       Fortune II   1x 40%, 2x 50%, 3x 10%            (vanilla 1x 50%, 2x 25%, 3x 25%)

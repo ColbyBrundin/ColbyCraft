@@ -22,5 +22,21 @@
   "tag.item.colbycraft.enchantable.thorns_primary": "Thorns Primary",
   "tag.item.colbycraft.enchantable.unbreaking": "Unbreaking Enchantable",
   "entity.colbycraft.charged_creeper": "Charged Creeper",
-  "tag.item.colbycraft.enchantable.mending": "Mending Enchantable"
+  "tag.item.colbycraft.enchantable.mending": "Mending Enchantable",
+  "item.colbycraft.ruby": "Ruby",
+  "block.colbycraft.ruby_ore": "Ruby Ore",
+  "block.colbycraft.deepslate_ruby_ore": "Deepslate Ruby Ore",
+  "block.colbycraft.ruby_block": "Block of Ruby",
+  "tag.item.colbycraft.ruby_ores": "Ruby Ores",
+  "tag.item.colbycraft.ruby_tool_materials": "Ruby Tool Materials",
+  "item.colbycraft.ruby_sword": "Ruby Sword",
+  "item.colbycraft.ruby_spear": "Ruby Spear",
+  "item.colbycraft.ruby_pickaxe": "Ruby Pickaxe",
+  "item.colbycraft.ruby_axe": "Ruby Axe",
+  "item.colbycraft.ruby_shovel": "Ruby Shovel",
+  "item.colbycraft.ruby_hoe": "Ruby Hoe",
+  "item.colbycraft.ruby_helmet": "Ruby Helmet",
+  "item.colbycraft.ruby_chestplate": "Ruby Chestplate",
+  "item.colbycraft.ruby_leggings": "Ruby Leggings",
+  "item.colbycraft.ruby_boots": "Ruby Boots"
 }

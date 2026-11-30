@@ -1,6 +1,7 @@
 package com.colbycraft.world;
 
 import com.colbycraft.ColbyCraft;
+import com.colbycraft.items.Ruby;
 import com.mojang.serialization.Codec;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -26,8 +27,8 @@ import net.minecraft.world.level.block.Blocks;
  * Beacons:
  * <ul>
  * <li>Effects reach the full height of the world, bottom to build limit.</li>
- * <li>Radius: 10 plus the sum over the pyramid's blocks, rounded up. Iron adds
- *     0.3 per block, gold 0.5, emerald 0.7, diamond 2.0 and netherite 30.0.
+ * <li>Radius: 10 plus the sum over the pyramid's blocks, rounded up. Iron and
+ *     ruby add 0.3 per block, gold 0.5, emerald 0.7, diamond 2.0 and netherite 30.0.
  *     Only complete layers count. A full tier-4 netherite pyramid reaches every
  *     player in its dimension.</li>
  * <li>Radius is a square measured from the beacon block's edges to the
@@ -51,7 +52,7 @@ public final class BeaconRules {
 	public static final int BASE_RADIUS = 10;
 	static final double PLAYER_HALF_WIDTH = 0.3;
 	static final Map<Block, Integer> TENTHS_PER_BLOCK = Map.of(
-		Blocks.IRON_BLOCK, 3, Blocks.GOLD_BLOCK, 5, Blocks.EMERALD_BLOCK, 7, Blocks.DIAMOND_BLOCK, 20, Blocks.NETHERITE_BLOCK, 300);
+		Blocks.IRON_BLOCK, 3, Ruby.BLOCK, 3, Blocks.GOLD_BLOCK, 5, Blocks.EMERALD_BLOCK, 7, Blocks.DIAMOND_BLOCK, 20, Blocks.NETHERITE_BLOCK, 300);
 
 	/** Chunks (packed ChunkPos) this mod force-loaded for a beacon, per level. */
 	public static final AttachmentType<List<Long>> FORCED_BY_BEACONS = AttachmentRegistry.create(ColbyCraft.id("beacon_forced_chunks"),

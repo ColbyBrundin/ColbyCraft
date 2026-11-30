@@ -93,6 +93,7 @@ public final class ModItems {
 			.displayItems((params, output) -> {
 				output.accept(WARDEN_HEART);
 				output.accept(WARDEN_HELMET);
+				Ruby.ALL.forEach(output::accept);
 			})
 			.build());
 	}

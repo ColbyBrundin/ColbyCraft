@@ -1,0 +1,19 @@
+{
+  "type": "colbycraft:any_slot_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XXX",
+    " # ",
+    " # "
+  ],
+  "key": {
+    "#": "minecraft:stick",
+    "X": "colbycraft:ruby"
+  },
+  "slot_key": "X",
+  "replacement": "colbycraft:ruby_block",
+  "count": 1,
+  "result": {
+    "id": "colbycraft:ruby_pickaxe"
+  }
+}
