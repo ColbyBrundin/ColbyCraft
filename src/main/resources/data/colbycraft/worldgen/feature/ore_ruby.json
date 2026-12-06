@@ -1,40 +1,59 @@
 {
-  "type": "minecraft:ore",
+  "type": "colbycraft:limited_vein",
+  "size_weights": [
+    3,
+    18,
+    13,
+    23,
+    13,
+    16,
+    1,
+    13
+  ],
   "discard_chance_on_air_exposure": 0.5,
-  "size": 9,
   "targets": [
     {
       "state": "colbycraft:ruby_ore",
       "target": {
-        "predicate_type": "minecraft:any_of",
+        "predicate_type": "minecraft:all_of",
         "rules": [
           {
-            "predicate_type": "minecraft:all_of",
-            "rules": [
-              {
-                "predicate_type": "minecraft:tag_match",
-                "tag": "minecraft:height_specific_ore_replaceables"
-              },
-              {
-                "max_inclusive": 2031,
-                "min_inclusive": 0,
-                "predicate_type": "minecraft:height_match"
-              }
-            ]
+            "predicate_type": "minecraft:height_match",
+            "min_inclusive": -2032,
+            "max_inclusive": 20
           },
           {
-            "predicate_type": "minecraft:all_of",
+            "predicate_type": "minecraft:any_of",
             "rules": [
               {
-                "predicate_type": "minecraft:not",
-                "rule": {
-                  "predicate_type": "minecraft:tag_match",
-                  "tag": "minecraft:height_specific_ore_replaceables"
-                }
+                "predicate_type": "minecraft:all_of",
+                "rules": [
+                  {
+                    "predicate_type": "minecraft:tag_match",
+                    "tag": "minecraft:height_specific_ore_replaceables"
+                  },
+                  {
+                    "max_inclusive": 2031,
+                    "min_inclusive": 0,
+                    "predicate_type": "minecraft:height_match"
+                  }
+                ]
               },
               {
-                "predicate_type": "minecraft:tag_match",
-                "tag": "minecraft:stone_ore_replaceables"
+                "predicate_type": "minecraft:all_of",
+                "rules": [
+                  {
+                    "predicate_type": "minecraft:not",
+                    "rule": {
+                      "predicate_type": "minecraft:tag_match",
+                      "tag": "minecraft:height_specific_ore_replaceables"
+                    }
+                  },
+                  {
+                    "predicate_type": "minecraft:tag_match",
+                    "tag": "minecraft:stone_ore_replaceables"
+                  }
+                ]
               }
             ]
           }
@@ -44,35 +63,45 @@
     {
       "state": "colbycraft:deepslate_ruby_ore",
       "target": {
-        "predicate_type": "minecraft:any_of",
+        "predicate_type": "minecraft:all_of",
         "rules": [
           {
-            "predicate_type": "minecraft:all_of",
-            "rules": [
-              {
-                "predicate_type": "minecraft:tag_match",
-                "tag": "minecraft:height_specific_ore_replaceables"
-              },
-              {
-                "max_inclusive": 8,
-                "min_inclusive": -2032,
-                "predicate_type": "minecraft:height_match"
-              }
-            ]
+            "predicate_type": "minecraft:height_match",
+            "min_inclusive": -2032,
+            "max_inclusive": 20
           },
           {
-            "predicate_type": "minecraft:all_of",
+            "predicate_type": "minecraft:any_of",
             "rules": [
               {
-                "predicate_type": "minecraft:not",
-                "rule": {
-                  "predicate_type": "minecraft:tag_match",
-                  "tag": "minecraft:height_specific_ore_replaceables"
-                }
+                "predicate_type": "minecraft:all_of",
+                "rules": [
+                  {
+                    "predicate_type": "minecraft:tag_match",
+                    "tag": "minecraft:height_specific_ore_replaceables"
+                  },
+                  {
+                    "max_inclusive": 8,
+                    "min_inclusive": -2032,
+                    "predicate_type": "minecraft:height_match"
+                  }
+                ]
               },
               {
-                "predicate_type": "minecraft:tag_match",
-                "tag": "minecraft:deepslate_ore_replaceables"
+                "predicate_type": "minecraft:all_of",
+                "rules": [
+                  {
+                    "predicate_type": "minecraft:not",
+                    "rule": {
+                      "predicate_type": "minecraft:tag_match",
+                      "tag": "minecraft:height_specific_ore_replaceables"
+                    }
+                  },
+                  {
+                    "predicate_type": "minecraft:tag_match",
+                    "tag": "minecraft:deepslate_ore_replaceables"
+                  }
+                ]
               }
             ]
           }

@@ -105,14 +105,23 @@ for ore in ("ruby_ore", "deepslate_ruby_ore"):
 save("data/colbycraft/loot_table/blocks/ruby_block.json", replaced(load(f"{VD}/loot_table/blocks/iron_block.json"),
      ("minecraft:blocks/iron_block", CC + "blocks/ruby_block"), ("minecraft:iron_block", CC + "ruby_block")))
 
-# --- Ruby ore: gold's vein size and count, on a triangle over Y -80 to 20, so it
-# peaks at -30. The part below bedrock generates nothing, as with diamond's.
-feature = replaced(load(f"{VD}/worldgen/feature/ore_gold_buried.json"),
-                   ("minecraft:deepslate_gold_ore", CC + "deepslate_ruby_ore"), ("minecraft:gold_ore", CC + "ruby_ore"))
+# --- Ruby ore: veins of 1 to 8 blocks, 6 tries per chunk, on a triangle over Y -80
+# to 20, so it peaks at -30. The part below bedrock generates nothing, as with
+# diamond's. The weights are the odds of a 1 to 8 block vein among the diamond veins
+# vanilla generates above bedrock, renormalized without the rest (2.5% are bigger).
+targets = replaced(load(f"{VD}/worldgen/feature/ore_gold_buried.json"),
+                   ("minecraft:deepslate_gold_ore", CC + "deepslate_ruby_ore"), ("minecraft:gold_ore", CC + "ruby_ore"))["targets"]
+for t in targets:  # A vein that starts at Y 20 may not grow above it.
+    t["target"] = {"predicate_type": "minecraft:all_of", "rules": [
+        {"predicate_type": "minecraft:height_match", "min_inclusive": -2032, "max_inclusive": 20}, t["target"]]}
+feature = {"type": CC + "limited_vein", "size_weights": [3, 18, 13, 23, 13, 16, 1, 13],
+           "discard_chance_on_air_exposure": 0.5, "targets": targets}
 save("data/colbycraft/worldgen/feature/ore_ruby.json", feature)
 placed = load(f"{VD}/worldgen/placed_feature/ore_gold.json")
 placed["feature"] = CC + "ore_ruby"
 for m in placed["placement"]:
+    if m["type"] == "minecraft:count":
+        m["count"] = 6
     if m["type"] == "minecraft:height_range":
         m["height"] = {"type": "minecraft:trapezoid", "min_inclusive": {"absolute": -80}, "max_inclusive": {"absolute": 20}}
 save("data/colbycraft/worldgen/placed_feature/ore_ruby.json", placed)

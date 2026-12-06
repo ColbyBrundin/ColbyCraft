@@ -178,6 +178,69 @@ public class RubyTests {
 		helper.succeed();
 	}
 
+	/** The real ruby feature: the chart's odds, and never more than 8, and nothing above Y 20. Placed well below the other tests. */
+	@GameTest(maxTicks = 400)
+	public void rubyVeinSizes(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		Feature feature = level.registryAccess().lookupOrThrow(Registries.FEATURE)
+			.getOrThrow(ResourceKey.create(Registries.FEATURE, Identifier.parse("colbycraft:ore_ruby"))).value();
+		helper.assertTrue(feature instanceof LimitedVeinFeature, "ruby veins are limited");
+		double[] chart = {0.03, 0.18, 0.13, 0.23, 0.13, 0.16, 0.01, 0.13};
+		int[] rolled = new int[9];
+		int n = 40_000;
+		for (int i = 0; i < n; i++) rolled[((LimitedVeinFeature) feature).rollSize(level.getRandom())]++;
+		for (int s = 1; s <= 8; s++) TestUtil.assertNear(helper, rolled[s] / (double) n, chart[s - 1], 0.01, "ruby size " + s);
+		BlockPos center = helper.absolutePos(new BlockPos(4, 0, 4)).atY(-30);
+		int[] hist = new int[9];
+		int placed = 400;
+		for (int i = 0; i < placed; i++) {
+			box(center).forEach(p -> level.setBlock(p, Blocks.STONE.defaultBlockState(), 2));
+			feature.place(level, level.getChunkSource().getGenerator(), level.getRandom(), center);
+			int count = rubies(level, center).size();
+			helper.assertTrue(count >= 1 && count <= 8, "ruby vein of " + count);
+			hist[count]++;
+		}
+		for (int s = 1; s <= 8; s++) TestUtil.assertNear(helper, hist[s] / (double) placed, chart[s - 1], 0.08, "placed ruby veins of " + s);
+		// Veins packed on top of each other never join into something bigger.
+		for (int round = 0; round < 5; round++) {
+			box(center).forEach(p -> level.setBlock(p, Blocks.STONE.defaultBlockState(), 2));
+			for (int i = 0; i < 150; i++) {
+				feature.place(level, level.getChunkSource().getGenerator(), level.getRandom(),
+					center.offset(level.getRandom().nextInt(5) - 2, level.getRandom().nextInt(5) - 2, level.getRandom().nextInt(5) - 2));
+			}
+			int largest = OreVeins.sizes(rubies(level, center)).stream().mapToInt(Integer::intValue).max().orElse(0);
+			helper.assertTrue(largest >= 1 && largest <= 8, "packed ruby veins: largest is " + largest);
+		}
+		box(center).forEach(p -> level.setBlock(p, Blocks.AIR.defaultBlockState(), 2));
+		// At the very top of its range, nothing is placed above Y 20.
+		BlockPos top = center.atY(20);
+		int atTop = 0;
+		for (int i = 0; i < 100; i++) {
+			BlockPos.betweenClosed(top.offset(-4, -2, -4), top.offset(4, 4, 4)).forEach(p -> level.setBlock(p, Blocks.STONE.defaultBlockState(), 2));
+			feature.place(level, level.getChunkSource().getGenerator(), level.getRandom(), top);
+			for (BlockPos p : rubies(level, top)) {
+				helper.assertTrue(p.getY() <= 20, "ruby at Y " + p.getY());
+				if (p.getY() == 20) atTop++;
+			}
+		}
+		helper.assertTrue(atTop >= 100, "ruby reaches Y 20");
+		BlockPos.betweenClosed(top.offset(-4, -2, -4), top.offset(4, 4, 4)).forEach(p -> level.setBlock(p, Blocks.AIR.defaultBlockState(), 2));
+		helper.succeed();
+	}
+
+	/** Reaches past any 8-block vein started at the center. */
+	private static Iterable<BlockPos> box(BlockPos center) {
+		return BlockPos.betweenClosed(center.offset(-8, -8, -8), center.offset(8, 8, 8));
+	}
+
+	private static Set<BlockPos> rubies(ServerLevel level, BlockPos center) {
+		Set<BlockPos> out = new HashSet<>();
+		for (BlockPos p : box(center)) {
+			if (level.getBlockState(p).is(Ruby.ORE) || level.getBlockState(p).is(Ruby.DEEPSLATE_ORE)) out.add(p.immutable());
+		}
+		return out;
+	}
+
 	private static void fill(ServerLevel level, BlockPos center) {
 		BlockPos.betweenClosed(center.offset(-4, -4, -4), center.offset(4, 4, 4)).forEach(p -> level.setBlock(p, Blocks.STONE.defaultBlockState(), 2));
 	}

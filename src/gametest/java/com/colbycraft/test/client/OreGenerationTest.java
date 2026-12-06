@@ -22,9 +22,9 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Generates a real overworld (fixed seed), counts ruby ore by Y level and
- * diamond veins by size, and fails if any diamond vein is over 4. Then takes a
- * picture of the ruby set.
+ * Generates a real overworld (fixed seed), and fails if a diamond vein is over 4,
+ * a ruby vein is over 8, or ruby's share of the rock at each height is off the
+ * triangle it should follow. Then takes a picture of the ruby set.
  */
 public class OreGenerationTest implements FabricClientGameTest {
 	private static final int CHUNKS = 24;
@@ -72,7 +72,7 @@ public class OreGenerationTest implements FabricClientGameTest {
 	private static void survey(MinecraftServer server) {
 		ServerLevel level = server.overworld();
 		Set<BlockPos> diamonds = new HashSet<>();
-		TreeMap<Integer, Integer> rubyByBand = new TreeMap<>();
+		TreeMap<Integer, Integer> rubyByBand = new TreeMap<>(), rubyByY = new TreeMap<>(), rockByY = new TreeMap<>();
 		int ruby = 0, rubyMin = 999, rubyMax = -999, gold = 0, iron = 0;
 		Set<BlockPos> rubies = new HashSet<>();
 		for (int cx = 0; cx < CHUNKS; cx++) {
@@ -81,11 +81,16 @@ public class OreGenerationTest implements FabricClientGameTest {
 				for (BlockPos p : BlockPos.betweenClosed(chunk.getPos().getMinBlockX(), level.getMinY(), chunk.getPos().getMinBlockZ(),
 					chunk.getPos().getMaxBlockX(), 80, chunk.getPos().getMaxBlockZ())) {
 					BlockState state = chunk.getBlockState(p);
+					if (state.is(BlockTags.STONE_ORE_REPLACEABLES) || state.is(BlockTags.DEEPSLATE_ORE_REPLACEABLES)
+						|| state.is(Ruby.ORE) || state.is(Ruby.DEEPSLATE_ORE)) {
+						rockByY.merge(p.getY(), 1, Integer::sum);
+					}
 					if (state.is(Blocks.DIAMOND_ORE) || state.is(Blocks.DEEPSLATE_DIAMOND_ORE)) {
 						diamonds.add(p.immutable());
 					} else if (state.is(Ruby.ORE) || state.is(Ruby.DEEPSLATE_ORE)) {
 						rubies.add(p.immutable());
 						ruby++;
+						rubyByY.merge(p.getY(), 1, Integer::sum);
 						rubyMin = Math.min(rubyMin, p.getY());
 						rubyMax = Math.max(rubyMax, p.getY());
 						rubyByBand.merge(Math.floorDiv(p.getY(), 8) * 8, 1, Integer::sum);
@@ -107,9 +112,40 @@ public class OreGenerationTest implements FabricClientGameTest {
 		if (largest < 1 || largest > 4) {
 			throw new AssertionError("largest diamond vein is " + largest);
 		}
-		int peak = rubyByBand.entrySet().stream().max(java.util.Map.Entry.comparingByValue()).orElseThrow().getKey();
-		if (ruby == 0 || rubyMax > 24 || peak < -48 || peak > -16) {
-			throw new AssertionError("ruby ore: " + ruby + " blocks, top Y " + rubyMax + ", most in the band from " + peak);
+		List<Integer> rubyVeins = OreVeins.sizes(rubies);
+		TreeMap<Integer, Integer> rubySizes = new TreeMap<>();
+		rubyVeins.forEach(v -> rubySizes.merge(v, 1, Integer::sum));
+		System.out.printf("SURVEY ruby %.2f veins/chunk, sizes %s%n", rubyVeins.size() / chunks, rubySizes);
+		// Ruby per block of rock, so caves and bedrock don't hide the shape. Divided by the
+		// triangle's height at that level (50 at Y -30, 0 at -80 and 20), it should be level.
+		// Y 12 to 19 is printed but has too little ore to judge.
+		double[] share = new double[10];
+		for (int band = 0; band < 10; band++) {
+			int bottom = -60 + band * 8;
+			double here = 0, rock = 0, expected = 0;
+			for (int y = bottom; y < bottom + 8; y++) {
+				here += rubyByY.getOrDefault(y, 0);
+				rock += rockByY.getOrDefault(y, 0);
+				expected += rockByY.getOrDefault(y, 0) * Math.max(0, 50 - Math.abs(y + 30));
+			}
+			share[band] = here / Math.max(1, expected);
+			System.out.printf("SURVEY ruby Y %d to %d: %.0f ore in %.0f rock, %.1f per 10k%n", bottom, bottom + 7, here, rock, here / Math.max(1, rock) * 10_000);
+		}
+		double mean = java.util.Arrays.stream(share, 0, 9).average().orElseThrow();
+		for (int band = 0; band < 9; band++) {
+			System.out.printf("SURVEY ruby from Y %d: %.2f of the triangle%n", -60 + band * 8, share[band] / mean);
+		}
+		int largestRuby = rubyVeins.stream().mapToInt(Integer::intValue).max().orElse(0);
+		if (largestRuby < 1 || largestRuby > 8) {
+			throw new AssertionError("largest ruby vein is " + largestRuby);
+		}
+		if (rubyMax > 20) {
+			throw new AssertionError("ruby ore as high as Y " + rubyMax);
+		}
+		for (int band = 0; band < 9; band++) {
+			if (Math.abs(share[band] / mean - 1) > 0.25) {
+				throw new AssertionError("ruby from Y " + (-60 + band * 8) + " is " + share[band] / mean + " of the triangle");
+			}
 		}
 	}
 }

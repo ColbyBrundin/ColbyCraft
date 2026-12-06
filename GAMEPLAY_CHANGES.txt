@@ -103,7 +103,7 @@ Blaze rod as fuel                                    | 12 items                |
 Shulker boxes in ender chests                        | allowed                 | can't be put in
 Shulker duplication                                  | possible                | never
 Diamond vein size                                    | 1 to ~20 blocks         | 1-4: 6% / 34% / 24% / 36%
-Ruby ore                                             | none                    | Y -64 to 20, most at Y -30
+Ruby ore                                             | none                    | Y -64 to 20, most at Y -30, veins of 1-8
 Beacon reach                                         | 20-50 by tier, limited  | 10 + block sum, full world height;
                                                        height                    whole dimension at full netherite
 
@@ -148,8 +148,10 @@ Ruby (colbycraft:ruby and colbycraft:ruby_*)
   Ruby (two for armor), and repaired at an anvil with Blocks of Ruby (75% each), not Rubies.
 - A Block of Ruby works as a beacon base at iron's +0.3 per block, and a Ruby works as a beacon payment.
 - Generates in every Overworld biome from bedrock (Y -64) to Y 20, most often around Y -30, thinning evenly toward
-  both ends (a triangle over Y -80 to 20, of which the part below bedrock generates nothing). Vein size and number of
-  veins are gold ore's. Measured over 576 chunks: 21 ruby ore per chunk, against 25 gold and 70 iron below Y 80.
+  both ends (a triangle over Y -80 to 20, of which the part below bedrock generates nothing). Nothing is placed above
+  Y 20. There are 6 tries per chunk, and veins hold 1 to 8 blocks: 3% / 18% / 13% / 23% / 13% / 16% / 1% / 13%. Those
+  are vanilla diamond's odds for those sizes, without its few bigger veins (2.5%), and two veins never touch. Measured
+  over 576 chunks: 21 ruby ore per chunk in 5.1 veins, against 25 gold and 70 iron below Y 80.
   Only newly generated chunks have it.
 
 Bane of the Living (colbycraft:bane_of_the_living)
